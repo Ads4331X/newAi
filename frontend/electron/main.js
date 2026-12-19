@@ -103,6 +103,7 @@ function createWindow() {
     transparent: true,
     frame: false,
     alwaysOnTop: true,
+    type: "utility",
     skipTaskbar: true,
     resizable: false,
     webPreferences: {
@@ -111,6 +112,7 @@ function createWindow() {
       nodeIntegration: false,
     },
   });
+  mainWindow.setAlwaysOnTop(true, "screen-saver");
   loadWindowWithFallback(mainWindow);
   mainWindow.setIgnoreMouseEvents(false);
   mainWindow.on("closed", () => {

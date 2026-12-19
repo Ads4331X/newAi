@@ -13,3 +13,6 @@ backend/voices/*.bin
 .venv_tts/
 __pycache__/
 *.pyc
+
+/backend/.env
+

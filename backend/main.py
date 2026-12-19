@@ -381,12 +381,17 @@ for line in sys.stdin:
         chunk_upper = chunk.upper()
 
         if "[BASH]" in chunk_upper:
-            if "[BASH]" in chunk:
-                command = chunk.split("[BASH]")[1].strip()
-            else:
-                command = chunk.split("[bash]")[1].strip()
-
+            command = _extract_tag_content(chunk, "BASH")
+            if not command:
+                # Fallback in case of lowercase or weird formatting
+                try:
+                    command = chunk[chunk.upper().find("[BASH]") + 6:].strip()
+                except:
+                    pass
+            
             command = command.replace("```", "").replace("`", "").strip()
+            if not command:
+                continue
 
             if command.endswith("&"):
                 system_commands.system_commands(command)
